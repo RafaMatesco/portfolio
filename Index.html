@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio Acadêmico</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="">
+    <!-- header / APRESENTAÇÃO -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-photo-wrap">
+          <img src="./img/pfp.png" alt="Foto de perfil" srcset="" />
+          <div class="header-contacts">
+            <a href="mailto:matescorapha@gmail.com" class="contact-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              matescorapha@gmail.com
+            </a>
+            <a href="https://wa.me/5512997554294" target="_blank" class="contact-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.71 5.71l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              (12) 99755-4294
+            </a>
+          </div>
+        </div>
+        <div class="header-text">
+          <span class="header-label">Portfólio Acadêmico</span>
+          <h1 class="header-name">
+            Rafael
+            <br />
+            <em>Matesco</em>
+          </h1>
+          <p class="header-bio">
+            Estudante apaixonado em tecnologia. Estou cursando análise e desenvolvimento de sistemas na Fatec-SJC, e sou técnico de informática formado pela UNIVAP colégios. Já fui desenvolvedor e
+            hoje em dia procuro trabalhar com dados.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVEGAÇÃO POR TABS -->
+    <main class="main-container">
+      <nav class="tabs-nav" id="tabsNav">
+        <button class="tab-btn active" data-tab="formacao">
+          <span class="tab-num">01</span>
+          <span class="tab-label">Formação</span>
+        </button>
+        <button class="tab-btn" data-tab="cursos">
+          <span class="tab-num">02</span>
+          <span class="tab-label">Cursos</span>
+        </button>
+        <button class="tab-btn" data-tab="projetos">
+          <span class="tab-num">03</span>
+          <span class="tab-label">Projetos</span>
+        </button>
+        <button class="tab-btn" data-tab="competencias">
+          <span class="tab-num">04</span>
+          <span class="tab-label">Competências</span>
+        </button>
+        <button class="tab-btn" data-tab="experiencia">
+          <span class="tab-num">05</span>
+          <span class="tab-label">Experiência</span>
+        </button>
+        <button class="tab-btn" data-tab="links">
+          <span class="tab-num">06</span>
+          <span class="tab-label">Links</span>
+        </button>
+      </nav>
+
+      <!-- CONTEÚDO DAS TABS -->
+      <div class="tabs-content">
+        <!-- 01 FORMAÇÃO -->
+        <section class="tab-panel active" id="tab-formacao">
+          <div class="section-header">
+            <span class="section-tag">01 — Formação</span>
+            <h2>
+              Trajetória
+              <br />
+              <em>Acadêmica</em>
+            </h2>
+          </div>
+          <div class="cards-grid" id="formacaoGrid"></div>
+        </section>
+
+        <!-- 02 CURSOS -->
+        <section class="tab-panel" id="tab-cursos">
+          <div class="section-header">
+            <span class="section-tag">02 — Cursos</span>
+            <h2>
+              Certificações
+              <br />
+              <em>& Cursos</em>
+            </h2>
+          </div>
+          <div class="cursos-list" id="cursosList"></div>
+        </section>
+
+        <!-- 03 PROJETOS -->
+        <section class="tab-panel" id="tab-projetos">
+          <div class="section-header">
+            <span class="section-tag">03 — Projetos</span>
+            <h2>
+              Meus
+              <br />
+              <em>Projetos pessoais</em>
+            </h2>
+          </div>
+          <div class="filter-bar" id="filterBar"></div>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- 04 COMPETÊNCIAS -->
+        <section class="tab-panel" id="tab-competencias">
+          <div class="section-header">
+            <span class="section-tag">04 — Competências</span>
+            <h2>
+              Habilidades
+              <br />
+              <em>& Soft Skills</em>
+            </h2>
+          </div>
+          <div class="skills-wrapper">
+            <div class="skills-col">
+              <h3 class="skills-col-title">Técnicas</h3>
+              <div class="skills-tags" id="techSkills"></div>
+            </div>
+            <div class="skills-divider"></div>
+            <div class="skills-col">
+              <h3 class="skills-col-title">Interpessoais</h3>
+              <div class="skills-tags" id="softSkills"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-experiencia">
+          <div class="section-header">
+            <span class="section-tag">05 — Experiência</span>
+            <h2>
+              Experiência
+              <br />
+              <em>Profissional</em>
+            </h2>
+          </div>
+          <div class="timeline" id="experienciaTimeline"></div>
+        </section>
+
+        <!-- 06 LINKS -->
+        <section class="tab-panel" id="tab-links">
+          <div class="section-header">
+            <span class="section-tag">05 — Links</span>
+            <h2>
+              Me encontre
+              <br />
+              <em>por aí</em>
+            </h2>
+          </div>
+          <div class="links-grid" id="linksGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p id="greeting"></p>
+      <p>Feito com HTML · CSS · JS</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
