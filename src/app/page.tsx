@@ -1,16 +1,4 @@
-"use client";
-import React, { useState } from "react";
-
-type TabId = "formacao" | "experiencia" | "projetos" | "competencias" | "cursos" | "links";
-
-const TABS: { id: TabId; num: string; label: string }[] = [
-  { id: "formacao", num: "01", label: "Formação" },
-  { id: "experiencia", num: "02", label: "Experiência" },
-  { id: "projetos", num: "03", label: "Projetos" },
-  { id: "competencias", num: "04", label: "Competências" },
-  { id: "cursos", num: "05", label: "Cursos" },
-  { id: "links", num: "06", label: "Links" },
-];
+import React from "react";
 
 const FORMACAO = [
   {
@@ -174,17 +162,20 @@ const COMPETENCIAS = [
 ];
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<TabId>("projetos");
-
   return (
     <div className="page-shell">
       <header className="header">
-        <div className="header-bg-text" aria-hidden="true">
-          RM
-        </div>
         <div className="header-content">
-          <div className="header-photo-wrap">
-            <img src="/pfp.jpg" alt="Rafael Giordano Matesco" className="header-photo" />
+          <img src="/pfp.jpg" alt="Rafael Giordano Matesco" className="header-photo" />
+
+          <div className="header-text">
+            <span className="header-label">Portfólio Acadêmico &amp; Profissional</span>
+            <h1 className="header-name">
+              Rafael <em>Matesco</em>
+            </h1>
+            <p className="header-bio">
+              Estudante de Análise e Desenvolvimento de Sistemas na FATEC-SJC e técnico em informática formado pela UNIVAP. Atuo com desenvolvimento full-stack, bancos de dados SQL e soluções com Inteligência Artificial para empresas parceiras reais.
+            </p>
             <div className="header-contacts">
               <a href="mailto:matescorapha@gmail.com" className="contact-chip">
                 matescorapha@gmail.com
@@ -192,261 +183,220 @@ export default function Home() {
               <a href="https://wa.me/5512997554294" target="_blank" rel="noopener noreferrer" className="contact-chip">
                 (12) 99755-4294
               </a>
+              <a href="https://github.com/RafaMatesco" target="_blank" rel="noopener noreferrer" className="contact-chip">
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/rafael-giordano-matesco/" target="_blank" rel="noopener noreferrer" className="contact-chip">
+                LinkedIn
+              </a>
             </div>
-          </div>
-
-          <div className="header-text">
-            <span className="header-label">Portfólio Acadêmico &amp; Profissional</span>
-            <h1 className="header-name">
-              Rafael
-              <br />
-              <em>Matesco</em>
-            </h1>
-            <p className="header-bio">
-              Estudante de Análise e Desenvolvimento de Sistemas na FATEC-SJC e técnico em informática formado pela UNIVAP. Atuo com desenvolvimento full-stack, bancos de dados SQL e soluções com Inteligência Artificial, com foco em projetos reais para empresas parceiras.
-            </p>
           </div>
         </div>
       </header>
 
-      <main className="main-container">
-        <nav className="tabs-nav" aria-label="Seções do portfólio">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={`tab-btn${activeTab === tab.id ? " active" : ""}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              <span className="tab-num">{tab.num}</span>
-              <span className="tab-label">{tab.label}</span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="tabs-content">
-          {activeTab === "formacao" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">01 — Formação</span>
-                <h2>
-                  Trajetória
-                  <br />
-                  <em>Acadêmica</em>
-                </h2>
-              </div>
-              <div className="cards-grid">
-                {FORMACAO.map((item) => (
-                  <article key={item.nome} className="editorial-card">
-                    <span className="card-tag">{item.tipo}</span>
-                    <h3>{item.nome}</h3>
-                    <p className="card-institution">{item.instituicao}</p>
-                    <p className="card-period">{item.periodo}</p>
-                    <p className="card-detail">{item.detalhe}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeTab === "experiencia" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">02 — Experiência</span>
-                <h2>
-                  Atuação
-                  <br />
-                  <em>Profissional</em>
-                </h2>
-              </div>
-              <div className="timeline-list">
-                {EXPERIENCIAS.map((exp) => (
-                  <article key={exp.cargo} className="editorial-card">
-                    <div className="exp-top">
-                      <div>
-                        <h3>{exp.cargo}</h3>
-                        <p className="card-institution">
-                          {exp.empresa} · <span>{exp.tipo}</span>
-                        </p>
-                      </div>
-                      {exp.atual && <span className="status-badge">Atual</span>}
-                    </div>
-                    <p className="card-period">
-                      {exp.periodo} · {exp.local}
-                    </p>
-                    <p className="card-detail">{exp.descricao}</p>
-                    <div className="tech-pills">
-                      {exp.techs.map((t) => (
-                        <span key={t} className="tech-pill">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeTab === "projetos" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">03 — Projetos</span>
-                <h2>
-                  Projetos Integradores (API)
-                  <br />
-                  <em>&amp; Pessoais</em>
-                </h2>
-                <p className="section-intro">
-                  Soluções desenvolvidas em equipe para <strong>empresas externas parceiras</strong> com metodologia Scrum, além de projetos pessoais selecionados.
-                </p>
-              </div>
-
-              <h3 className="subsection-heading">Projetos Integradores (API) — Empresas Externas</h3>
-              <div className="api-grid">
-                {API_PROJECTS.map((project) => (
-                  <article key={project.id} className={`editorial-card api-card${project.highlight ? " api-card-highlight" : ""}`}>
-                    <div className="api-card-top">
-                      <span className="semester-tag">{project.semester}</span>
-                      <span className="company-badge">{project.company}</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p className="card-institution">{project.companyDetail}</p>
-                    <p className="card-detail">{project.description}</p>
-                    <div className="contribution-box">
-                      <span className="contribution-label">Minha contribuição</span>
-                      <p className="contribution-text">{project.contribution}</p>
-                    </div>
-                    <div className="api-card-footer">
-                      <div className="tech-pills">
-                        {project.stack.map((tech) => (
-                          <span key={tech} className="tech-pill">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="repo-link">
-                        Ver repositório →
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              <h3 className="subsection-heading mt-section">Projetos Pessoais Selecionados</h3>
-              <div className="cards-grid">
-                {PERSONAL_PROJECTS.map((project) => (
-                  <article key={project.id} className="editorial-card">
-                    <span className="card-tag">{project.subtitle}</span>
-                    <h3>{project.title}</h3>
-                    <p className="card-detail">{project.description}</p>
-                    <div className="api-card-footer">
-                      <div className="tech-pills">
-                        {project.stack.map((tech) => (
-                          <span key={tech} className="tech-pill">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="repo-link">
-                        Ver código →
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeTab === "competencias" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">04 — Competências</span>
-                <h2>
-                  Stack &amp;
-                  <br />
-                  <em>Habilidades</em>
-                </h2>
-              </div>
-              <div className="cards-grid">
-                {COMPETENCIAS.map((group) => (
-                  <article key={group.grupo} className="editorial-card">
-                    <h3>{group.grupo}</h3>
-                    <div className="tech-pills">
-                      {group.items.map((item) => (
-                        <span key={item} className="tech-pill">
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeTab === "cursos" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">05 — Cursos</span>
-                <h2>
-                  Certificações
-                  <br />
-                  <em>&amp; Cursos</em>
-                </h2>
-              </div>
-              <div className="cursos-list">
-                {CURSOS.map((curso) => (
-                  <div key={`${curso.nome}-${curso.ano}`} className="curso-row">
-                    <div>
-                      <p className="curso-name">{curso.nome}</p>
-                      <p className="curso-meta">{curso.plataforma}</p>
-                    </div>
-                    <div className="curso-right">
-                      <span className="tech-pill">{curso.carga}</span>
-                      <span className="curso-year">{curso.ano}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {activeTab === "links" && (
-            <section className="tab-panel">
-              <div className="section-header">
-                <span className="section-tag">06 — Links</span>
-                <h2>
-                  Contato &amp;
-                  <br />
-                  <em>Redes</em>
-                </h2>
-              </div>
-              <div className="cards-grid">
-                <a href="https://www.linkedin.com/in/rafael-giordano-matesco/" target="_blank" rel="noopener noreferrer" className="editorial-card link-card">
-                  <span className="card-tag">Rede Profissional</span>
-                  <h3>LinkedIn</h3>
-                  <p className="card-institution">linkedin.com/in/rafael-giordano-matesco</p>
-                </a>
-                <a href="https://github.com/RafaMatesco" target="_blank" rel="noopener noreferrer" className="editorial-card link-card">
-                  <span className="card-tag">Repositórios</span>
-                  <h3>GitHub</h3>
-                  <p className="card-institution">github.com/RafaMatesco</p>
-                </a>
-                <a href="mailto:matescorapha@gmail.com" className="editorial-card link-card">
-                  <span className="card-tag">E-mail</span>
-                  <h3>matescorapha@gmail.com</h3>
-                  <p className="card-institution">Contato direto</p>
-                </a>
-                <a href="https://wa.me/5512997554294" target="_blank" rel="noopener noreferrer" className="editorial-card link-card">
-                  <span className="card-tag">WhatsApp</span>
-                  <h3>(12) 99755-4294</h3>
-                  <p className="card-institution">Mensagem direta</p>
-                </a>
-              </div>
-            </section>
-          )}
+      <nav className="sticky-nav" aria-label="Navegação rápida">
+        <div className="sticky-nav-inner">
+          <a href="#api-projetos" className="nav-item nav-item-primary">
+            Projetos API
+          </a>
+          <a href="#projetos-pessoais" className="nav-item">
+            Projetos Pessoais
+          </a>
+          <a href="#experiencia" className="nav-item">
+            Experiência
+          </a>
+          <a href="#formacao" className="nav-item">
+            Formação
+          </a>
+          <a href="#competencias" className="nav-item">
+            Competências
+          </a>
+          <a href="#cursos" className="nav-item">
+            Cursos
+          </a>
         </div>
+      </nav>
+
+      <main className="main-container">
+        {/* 1. PROJETOS API (DESTAQUE PRINCIPAL) */}
+        <section id="api-projetos" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Destaque Principal</span>
+            <h2>
+              Projetos Integradores (API) — <em>Empresas Externas</em>
+            </h2>
+            <p className="section-intro">
+              Soluções desenvolvidas em equipe com metodologia Scrum para <strong>empresas parceiras reais</strong> ao longo da graduação na FATEC São José dos Campos.
+            </p>
+          </div>
+
+          <div className="api-grid">
+            {API_PROJECTS.map((project) => (
+              <article key={project.id} className={`editorial-card api-card${project.highlight ? " api-card-highlight" : ""}`}>
+                <div className="api-card-top">
+                  <span className="semester-tag">{project.semester}</span>
+                  <span className="company-badge">{project.company}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p className="card-institution">{project.companyDetail}</p>
+                <p className="card-detail">{project.description}</p>
+                <div className="contribution-box">
+                  <span className="contribution-label">Minha contribuição</span>
+                  <p className="contribution-text">{project.contribution}</p>
+                </div>
+                <div className="api-card-footer">
+                  <div className="tech-pills">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="tech-pill">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="repo-link">
+                    Ver repositório →
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 2. PROJETOS PESSOAIS */}
+        <section id="projetos-pessoais" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Código Aberto</span>
+            <h2>
+              Projetos <em>Pessoais</em>
+            </h2>
+          </div>
+
+          <div className="cards-grid">
+            {PERSONAL_PROJECTS.map((project) => (
+              <article key={project.id} className="editorial-card">
+                <span className="card-tag">{project.subtitle}</span>
+                <h3>{project.title}</h3>
+                <p className="card-detail">{project.description}</p>
+                <div className="api-card-footer">
+                  <div className="tech-pills">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="tech-pill">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="repo-link">
+                    Ver código →
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. EXPERIÊNCIA */}
+        <section id="experiencia" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Carreira</span>
+            <h2>
+              Experiência <em>Profissional</em>
+            </h2>
+          </div>
+          <div className="cards-grid">
+            {EXPERIENCIAS.map((exp) => (
+              <article key={exp.cargo} className="editorial-card">
+                <div className="exp-top">
+                  <div>
+                    <h3>{exp.cargo}</h3>
+                    <p className="card-institution">
+                      {exp.empresa} · <span>{exp.tipo}</span>
+                    </p>
+                  </div>
+                  {exp.atual && <span className="status-badge">Atual</span>}
+                </div>
+                <p className="card-period">
+                  {exp.periodo} · {exp.local}
+                </p>
+                <p className="card-detail">{exp.descricao}</p>
+                <div className="tech-pills">
+                  {exp.techs.map((t) => (
+                    <span key={t} className="tech-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. FORMAÇÃO */}
+        <section id="formacao" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Educação</span>
+            <h2>
+              Formação <em>Acadêmica</em>
+            </h2>
+          </div>
+          <div className="cards-grid">
+            {FORMACAO.map((item) => (
+              <article key={item.nome} className="editorial-card">
+                <span className="card-tag">{item.tipo}</span>
+                <h3>{item.nome}</h3>
+                <p className="card-institution">{item.instituicao}</p>
+                <p className="card-period">{item.periodo}</p>
+                <p className="card-detail">{item.detalhe}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. COMPETÊNCIAS */}
+        <section id="competencias" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Stack</span>
+            <h2>
+              Competências &amp; <em>Habilidades</em>
+            </h2>
+          </div>
+          <div className="cards-grid">
+            {COMPETENCIAS.map((group) => (
+              <article key={group.grupo} className="editorial-card">
+                <h3>{group.grupo}</h3>
+                <div className="tech-pills">
+                  {group.items.map((item) => (
+                    <span key={item} className="tech-pill">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. CURSOS */}
+        <section id="cursos" className="page-section">
+          <div className="section-header">
+            <span className="section-tag">Certificações</span>
+            <h2>
+              Cursos <em>Complementares</em>
+            </h2>
+          </div>
+          <div className="cursos-list">
+            {CURSOS.map((curso) => (
+              <div key={`${curso.nome}-${curso.ano}`} className="curso-row">
+                <div>
+                  <p className="curso-name">{curso.nome}</p>
+                  <p className="curso-meta">{curso.plataforma}</p>
+                </div>
+                <div className="curso-right">
+                  <span className="tech-pill">{curso.carga}</span>
+                  <span className="curso-year">{curso.ano}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
